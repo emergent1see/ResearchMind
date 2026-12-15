@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ResearchMind | Your research workspace</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">ResearchMind<span>.</span></a>
+    <span class="tagline">PDF research workspace</span>
+  </header>
+  <main class="layout">
+    <section class="intro">
+      <p class="eyebrow">READ LESS. UNDERSTAND MORE.</p>
+      <h1>Your papers.<br><span>One research workspace.</span></h1>
+      <p class="subheading">Upload research PDFs, search their contents, and ask questions with page-level source references.</p>
+    </section>
+
+    <section class="panel upload-panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">STEP 01</p><h2>Add research papers</h2></div>
+        <span class="limit">PDF · 20 MB max</span>
+      </div>
+      <form id="upload-form">
+        <label class="dropzone" for="pdf-file">
+          <span class="upload-icon">↑</span>
+          <strong>Choose a PDF to upload</strong>
+          <span id="file-name">or drag and drop it here</span>
+          <input id="pdf-file" type="file" accept="application/pdf,.pdf" required>
+        </label>
+        <button id="upload-button" class="button primary" type="submit">Upload and index PDF</button>
+      </form>
+      <p id="upload-status" class="status" role="status"></p>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">YOUR LIBRARY</p><h2>Uploaded documents</h2></div>
+        <button id="refresh-button" class="button secondary" type="button">Refresh</button>
+      </div>
+      <div id="stats" class="stats">Loading library…</div>
+      <div id="documents" class="document-list"></div>
+    </section>
+
+    <section class="panel ask-panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">STEP 02</p><h2>Ask your research</h2></div>
+      </div>
+      <form id="question-form">
+        <label class="sr-only" for="question">Your question</label>
+        <textarea id="question" minlength="3" maxlength="2000" placeholder="What problem does this paper address? What method does it propose?" required></textarea>
+        <div class="ask-controls">
+          <label for="top-k">Passages to retrieve</label>
+          <select id="top-k"><option>3</option><option selected>5</option><option>10</option><option>15</option><option>20</option></select>
+          <button id="ask-button" class="button primary" type="submit">Find answers</button>
+        </div>
+      </form>
+      <p id="question-status" class="status" role="status"></p>
+      <div id="answer" class="answer" aria-live="polite"></div>
+    </section>
+    <footer>ResearchMind · Local document processing · Your PDFs stay on this server</footer>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
