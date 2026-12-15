@@ -1,7 +1,8 @@
 .venv/
+venv/
 __pycache__/
 .pytest_cache/
 .env
-*.py[cod]
-artifacts/
-outputs/
+data/*
+!data/documents/
+!data/documents/.gitkeep
