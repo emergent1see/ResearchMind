@@ -119,3 +119,7 @@ ResearchMind/
 ## Next engineering upgrades
 
 For a stronger research-grade RAG system, add hybrid BM25 + dense retrieval, reranking, an LLM answer-generation layer with strict source grounding, OCR for scanned PDFs, document-level access controls, background ingestion jobs, and a proper evaluation dataset (Recall@k, MRR, faithfulness, and citation accuracy).
+
+## Screenshot
+
+![alt text](image.png)
